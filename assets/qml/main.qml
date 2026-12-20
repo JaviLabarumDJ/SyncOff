@@ -104,11 +104,17 @@ ApplicationWindow {
     Loader {
         active: Mixxx.Core.ready
         sourceComponent: Item {
+            Mixxx.ControlProxy {
+                id: numDecksCtrl
+                group: "[App]"
+                key: "num_decks"
+            }
             Repeater {
-                model: ["[Channel1]", "[Channel2]", "[Channel3]", "[Channel4]"]
+                model: Math.max(2, Math.min(4, Math.round(numDecksCtrl.value || 2)))
                 Item {
                     id: syncGuard
-                    required property string modelData
+                    required property int index
+                    readonly property string modelData: `[Channel${index + 1}]`
                     property real lastManualRate: 0.0
                     property double lastSyncBlockMs: 0
                     property bool restoringRate: false

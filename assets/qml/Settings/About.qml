@@ -589,7 +589,9 @@ Category {
                         }
                         Text {
                             Layout.fillWidth: true
-                            text: qsTr("Look for updates when Mixxx starts (once a day at most). The versions are read from the GitHub releases of Mixxx Android, and nothing is downloaded without asking.")
+                            text: Qt.locale().name.startsWith("es")
+                                ? "Buscar actualizaciones de SyncOff al iniciar (como máximo una vez al día). Las versiones se leen de las releases de GitHub de JaviLabarumDJ/SyncOff y no se descarga nada sin preguntar."
+                                : "Look for SyncOff updates on startup (once a day at most). Releases are read from JaviLabarumDJ/SyncOff on GitHub, and nothing is downloaded without asking."
                             font.pixelSize: 10
                             color: "#ad9778"
                             wrapMode: Text.WordWrap
@@ -620,7 +622,7 @@ Category {
                     RowLayout {
                         Layout.fillWidth: true
                         Text {
-                            text: "Mixxx Android DJ Edition"
+                            text: "SyncOff — Analog Wood Booth"
                             font.bold: true
                             font.pixelSize: 11
                             color: "#f5e9d3"

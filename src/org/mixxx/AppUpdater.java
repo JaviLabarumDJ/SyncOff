@@ -30,7 +30,10 @@ import java.util.Set;
 /// Android. The APK is downloaded by the DownloadManager, which shows its
 /// progress in a notification and goes on while Mixxx is in the background.
 public class AppUpdater {
-    private static final String TAG = "MixxxAppUpdater";
+    private static final String TAG = "SyncOffUpdater";
+    private static final String SYNCOFF_RELEASES_URL =
+            "https://api.github.com/repos/JaviLabarumDJ/SyncOff/releases?per_page=20";
+    private static final String UPSTREAM_REPO_SLUG = "JaviLabarumDJ/mixxx-android";
     private static final String APK_MIME_TYPE = "application/vnd.android.package-archive";
     private static final String UPDATES_DIR = "updates";
     private static final int CONNECT_TIMEOUT_MILLIS = 10000;
@@ -46,6 +49,10 @@ public class AppUpdater {
     /// The body of a GET request, or null if it failed. Blocking: not to be
     /// called on the main thread of Android.
     public static String fetch(String url, String userAgent) {
+        // Redirect upstream mixxx-android update checks to SyncOff's own GitHub releases.
+        if (url != null && url.contains(UPSTREAM_REPO_SLUG)) {
+            url = SYNCOFF_RELEASES_URL;
+        }
         HttpURLConnection connection = null;
         try {
             URL parsed = new URL(url);

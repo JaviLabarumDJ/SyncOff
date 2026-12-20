@@ -584,7 +584,7 @@ Category {
                                     Layout.preferredWidth: 260
                                     Layout.preferredHeight: 30
                                     radius: 6
-                                    color: audioBtnMouse.pressed ? "#6a1b9a" : (audioBtnMouse.containsMouse ? "#8e24aa" : "#7b1fa2")
+                                    color: audioBtnMouse.pressed ? "#3d2610" : (audioBtnMouse.containsMouse ? "#6b431d" : "#523316")
                                     Text {
                                         anchors.centerIn: parent
                                         text: qsTr("🎧 Go to audio outputs and profiles")
@@ -798,7 +798,7 @@ Category {
                         Layout.preferredWidth: 105
                         Layout.preferredHeight: 32
                         radius: 6
-                        color: audioNavMouse.pressed ? "#4a148c" : (audioNavMouse.containsMouse ? "#7b1fa2" : "#6a1b9a")
+                        color: audioNavMouse.pressed ? "#3d2610" : (audioNavMouse.containsMouse ? "#6b431d" : "#523316")
                         border.color: "#c99645"
                         border.width: 1
 

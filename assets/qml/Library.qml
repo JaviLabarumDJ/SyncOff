@@ -9,7 +9,6 @@ import QtQuick.Controls 2.15
 import QtQuick.Shapes 1.6
 import "Theme"
 import "Library" as LibraryComponent
-import "Library/Streaming" as StreamingComponent
 
 Item {
     id: root
@@ -394,13 +393,6 @@ Item {
                     sortNewestFirst: browser.activeIsDrive
                 }
             }
-        }
-
-        // 2. MULTI-SERVICE STREAMING HUB (TIDAL, SOUNDCLOUD, BEATPORT, NAVIDROME, AUDIUS, URL)
-        StreamingComponent.StreamingHub {
-            id: streamingHubArea
-            anchors.fill: parent
-            visible: root.librarySourceMode === 1
         }
     }
 
