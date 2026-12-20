@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="syncoff_splash_bg">#1A120C</color>
+
+    <style name="SyncOffTheme" parent="@android:style/Theme.NoTitleBar.Fullscreen">
+        <item name="android:windowBackground">@drawable/splash_syncoff</item>
+        <item name="android:colorBackground">@color/syncoff_splash_bg</item>
+        <item name="android:windowSplashScreenBackground">@color/syncoff_splash_bg</item>
+        <item name="android:windowSplashScreenAnimatedIcon">@drawable/ic_launcher_foreground</item>
+    </style>
+</resources>

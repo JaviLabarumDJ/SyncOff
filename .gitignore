@@ -1,0 +1,25 @@
+# Build & Gradle caches
+build/
+.gradle/
+.idea/
+*.iml
+
+# Machine-local paths & prebuilt native libraries
+local.properties
+gradle.properties
+libs/
+libs
+
+# Compiled packages & signing keys
+*.apk
+*.aab
+*.ap_
+*.dex
+*.jks
+*.keystore
+keystore.properties
+
+# OS / editor artifacts
+.DS_Store
+*~
+*.swp

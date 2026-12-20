@@ -1,0 +1,15 @@
+# Copy this file to `gradle.properties` and point qtAndroidDir / qt5AndroidDir
+# to your built `mixxx-android` Qt 6 Android Java sources directory.
+
+androidBuildToolsVersion=35.0.0
+androidCompileSdkVersion=android-37
+androidNdkVersion=27.2.12479018
+androidPackageName=org.mixxx
+buildDir=build
+org.gradle.jvmargs=-Xmx2560m -Dfile.encoding=UTF-8
+qt5AndroidDir=<PATH_TO_MIXXX_ANDROID>/buildenv/<QT_DEPS_DIR>/installed/arm64-android/src/android/java
+qtAndroidDir=<PATH_TO_MIXXX_ANDROID>/buildenv/<QT_DEPS_DIR>/installed/arm64-android/src/android/java
+qtGradlePluginType=com.android.application
+qtMinSdkVersion=29
+qtTargetAbiList=arm64-v8a
+qtTargetSdkVersion=35

@@ -1,0 +1,146 @@
+<?xml version="1.0"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    package="org.mixxx"
+    android:installLocation="internalOnly"
+    android:versionCode="28"
+    android:versionName="1.12.0">
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE"  />
+    <uses-permission android:name="android.permission.INTERNET"  />
+    <uses-permission android:name="android.permission.MANAGE_EXTERNAL_STORAGE"/>
+    <uses-permission android:name="android.permission.MODIFY_AUDIO_SETTINGS"  />
+    <uses-permission android:name="android.permission.RECORD_AUDIO"  />
+    <uses-permission android:name="android.permission.USB_PERMISSION"/>
+    <uses-permission android:name="android.permission.WAKE_LOCK"/>
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE"/>
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_MEDIA_PLAYBACK"/>
+    <!-- Updates of Mixxx downloaded from its GitHub releases (Settings → About) -->
+    <uses-permission android:name="android.permission.REQUEST_INSTALL_PACKAGES"/>
+    <!-- Separating tracks into stems in the background, see StemsService.java -->
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_DATA_SYNC"/>
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS"/>
+    <uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE"
+        android:maxSdkVersion="29" />
+    <!-- Reading the music collection. Up to Android 12 this is covered by
+         READ_EXTERNAL_STORAGE, from Android 13 (API 33) on the scoped
+         READ_MEDIA_AUDIO permission replaces it. Both are requested at
+         runtime, MANAGE_EXTERNAL_STORAGE remains the opt-in for browsing
+         arbitrary directories. -->
+    <uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE"
+        android:maxSdkVersion="32" />
+    <uses-permission android:name="android.permission.READ_MEDIA_AUDIO" />
+    <!-- Bluetooth MIDI (BLE MIDI) discovery & connection -->
+    <uses-permission android:name="android.permission.BLUETOOTH"
+        android:maxSdkVersion="30" />
+    <uses-permission android:name="android.permission.BLUETOOTH_ADMIN"
+        android:maxSdkVersion="30" />
+    <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION"
+        android:maxSdkVersion="30" />
+    <uses-permission android:name="android.permission.BLUETOOTH_SCAN"
+        android:usesPermissionFlags="neverForLocation" />
+    <uses-permission android:name="android.permission.BLUETOOTH_CONNECT" />
+
+    <supports-screens
+        android:anyDensity="true"
+        android:largeScreens="true"
+        android:normalScreens="true"
+        android:smallScreens="true"
+        android:xlargeScreens="true"
+        android:resizeable="true" />
+    <!-- requestLegacyExternalStorage: only Android 10 uses it. Without it,
+         Android 10 limits apps targeting it to their own files, and the
+         music folders couldn't be read by their paths. -->
+    <application
+        android:name="org.qtproject.qt.android.bindings.QtApplication"
+        android:hardwareAccelerated="true"
+        android:icon="@mipmap/ic_launcher"
+        android:roundIcon="@mipmap/ic_launcher"
+        android:label="SyncOff"
+        android:theme="@style/SyncOffTheme"
+        android:requestLegacyExternalStorage="true"
+        android:allowBackup="false"
+        android:extractNativeLibs="false">
+        <!-- configChanges includes touchscreen/colorMode/
+             fontWeightAdjustment/grammaticalGender: plugging in an OTG
+             hub, keyboard, mouse or display must not recreate the Qt
+             activity, its native main() does not run again in the same
+             process and the app would exit or stay blank on the next open -->
+        <activity
+            android:name="org.mixxx.MainActivity"
+            android:label="SyncOff"
+            android:configChanges="orientation|uiMode|screenLayout|screenSize|smallestScreenSize|layoutDirection|locale|fontScale|keyboard|keyboardHidden|navigation|mcc|mnc|density|touchscreen|colorMode|fontWeightAdjustment|grammaticalGender"
+            android:launchMode="singleTop"
+            android:screenOrientation="fullUser"
+            android:resizeableActivity="true"
+            android:exported="true"
+            android:windowSoftInputMode="adjustResize">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+            <intent-filter>
+                <action android:name="android.hardware.usb.action.USB_DEVICE_ATTACHED" />
+            </intent-filter>
+            <meta-data
+                android:name="android.hardware.usb.action.USB_DEVICE_ATTACHED"
+                android:resource="@xml/usb_device_filter" />
+
+          <meta-data
+                android:name="android.app.lib_name"
+                android:value="mixxx" />
+
+          <meta-data
+                android:name="android.app.background_running"
+                android:value="true" />
+
+          <meta-data
+                android:name="android.app.splash_screen_drawable"
+                android:value="@drawable/splash_syncoff" />
+
+          <meta-data
+                android:name="android.app.arguments"
+                android:value="--new-ui" />
+        </activity>
+        <service
+            android:name="org.mixxx.PlaybackService"
+            android:exported="false"
+            android:foregroundServiceType="mediaPlayback" />
+        <service
+            android:name="org.mixxx.StemsService"
+            android:exported="false"
+            android:foregroundServiceType="dataSync" />
+
+        <provider
+            android:name="androidx.core.content.FileProvider"
+            android:authorities="${applicationId}.qtprovider"
+            android:exported="false"
+            android:grantUriPermissions="true">
+            <meta-data
+                android:name="android.support.FILE_PROVIDER_PATHS"
+                android:resource="@xml/qtprovider_paths"/>
+        </provider>
+    </application>
+
+    <!-- Mixxx runs fine without a USB host port (tablets, Chromebooks and
+         emulators), it just cannot use wired MIDI/HID controllers there.
+         Declaring it as required would exclude those devices from
+         installation entirely. -->
+    <uses-feature
+        android:name="android.hardware.usb.host"
+        android:required="false" />
+    <uses-feature
+        android:name="android.software.midi"
+        android:required="false" />
+    <uses-feature
+        android:name="android.hardware.bluetooth_le"
+        android:required="false" />
+    <!-- Chromebooks may be operated with mouse and keyboard only. -->
+    <uses-feature
+        android:name="android.hardware.touchscreen"
+        android:required="false" />
+    <uses-feature
+        android:name="android.hardware.audio.low_latency"
+        android:required="false" />
+    <uses-feature
+        android:name="android.hardware.audio.pro"
+        android:required="false" />
+</manifest>
